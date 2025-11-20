@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "post-pdf-download/button",
+  "title": "Download PDF Button",
+  "category": "widgets",
+  "icon": "download",
+  "description": "Insert a Download PDF button that uses the plugin's PDF generator.",
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "style": "file:./style.css",
+  "textdomain": "post-pdf-download"
+}

@@ -1,0 +1,53 @@
+# =========================================
+# 🧩 WordPress Plugin Git Ignore
+# =========================================
+
+# Ignore vendor dependencies
+/vendor/
+
+# Ignore Composer lock file (optional)
+composer.lock
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Ignore OS and IDE files
+.idea/
+.vscode/
+*.log
+
+# Ignore temporary or cache files
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Ignore build or package archives
+*.zip
+*.tar.gz
+
+# Ignore environment or local config
+.env
+.env.local
+.env.production
+.env.development
+
+# Ignore node-related (if ever used)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# phplint cache
+/.phplint.cache
+
+# PHPUnit test cache
+.phpunit.result.cache
+
+# Ignore WordPress debug logs
+wp-content/debug.log
+
+# Ignore test coverage or reports
+coverage/
+tests/_output/

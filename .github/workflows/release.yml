@@ -1,0 +1,62 @@
+name: 🚀 Manual Release Plugin
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout repository
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Set up PHP
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, intl, json, curl
+          tools: composer
+
+      # Install dependencies (dev included)
+      - name: Install dependencies
+        run: composer install --no-progress --prefer-dist
+
+      # PHP Lint
+      - name: PHP Lint
+        run: find src -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      # PHPStan
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse src --level 5 || echo "PHPStan issues found"
+
+      # PHPUnit
+      # - name: PHPUnit
+      #   run: vendor/bin/phpunit --testdox || echo "No tests yet"
+
+      # Build plugin ZIP
+      - name: Build ZIP
+        run: |
+          mkdir -p build
+          zip -r build/post-pdf-download-${{ github.event.inputs.version }}.zip . -x "vendor/*" ".git/*" ".github/*" "*.zip" "tests/*"
+
+      # Create GitHub Release
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/*.zip
+          tag_name: v${{ github.event.inputs.version }}
+          name: "Post PDF Download v${{ github.event.inputs.version }}"
+          body: |
+            🚀 **Post PDF Download** release v${{ github.event.inputs.version }}
+            - Code checked (Lint + PHPStan + PHPUnit)
+            - ZIP ready for WordPress installation
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

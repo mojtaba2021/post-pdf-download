@@ -1,0 +1,5 @@
+# phpstan.neon
+parameters:
+    level: 5               # سطح سخت‌گیری، 0 تا 9
+    paths:
+        - src               # مسیر پلاگین
